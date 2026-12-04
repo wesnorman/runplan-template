@@ -22,7 +22,9 @@ permissions:
   contents: write
 
 jobs:
+  
   sync:
+    if: github.repository != 'wesnorman/runplan-template'
     runs-on: ubuntu-latest
     env:
       TZ: Australia/Brisbane

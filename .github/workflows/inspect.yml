@@ -7,7 +7,9 @@ on:
         description: "Workout id, e.g. b1-w04-tue"
         required: true
 jobs:
+  
   inspect:
+    if: github.repository != 'wesnorman/runplan-template'
     runs-on: ubuntu-latest
     env:
       TZ: Australia/Brisbane

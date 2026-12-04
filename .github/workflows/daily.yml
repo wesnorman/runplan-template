@@ -9,7 +9,9 @@ permissions:
   contents: write
 
 jobs:
+  
   check:
+    if: github.repository != 'wesnorman/runplan-template'
     runs-on: ubuntu-latest
     env:
       TZ: Australia/Brisbane
