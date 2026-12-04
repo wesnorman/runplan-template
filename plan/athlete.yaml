@@ -1,0 +1,31 @@
+# Athlete settings. Replace the example values with your own.
+# Change a zone and re-sync: every future workout using that zone (E, S, T, I, RP, R) is regenerated.
+athlete: Your name
+units: km
+
+zones:            # min/km - set from a recent race or your Garmin lactate-threshold pace
+  E:  ["5:15", "5:45"]   # easy
+  S:  ["4:50", "5:05"]   # steady
+  T:  ["4:08", "4:15"]   # threshold (~ the pace you could race for an hour)
+  I:  ["3:50", "3:58"]   # VO2 / 5k pace
+  RP: ["3:48", "3:52"]   # goal race pace
+  R:  ["3:25", "3:35"]   # fast reps 200-400 m
+
+hr:
+  z2: [133, 145]          # easy-run heart-rate range (set from your own zones)
+
+# Starting point for the single-run 10% rule: your longest run in the last 30 days.
+reference_run: {date: 2027-01-03, km: 12}
+
+rules:
+  single_run_max_ratio: 1.10   # no run > 110% of the longest in the previous 30 days
+  window_days: 30
+  weekly_soft_ratio: 1.25      # warn only
+  whole_km: true               # easy/long runs in whole km
+
+pace_window_s: 5       # watch alert window: target pace +/- 5 s/km
+easy_targets: false    # no pace alerts on easy runs / warm-ups
+jog_km_per_min: 0.16   # recovery jog distance estimate (~6:15/km)
+
+# Accepted pace adjustments get added here automatically. Keep this key last.
+pace_shifts:

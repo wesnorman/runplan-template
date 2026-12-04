@@ -1,0 +1,53 @@
+name: sync
+# Run manually (Actions tab > sync > Run workflow). Dry run unless "apply" is ticked.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Push changes to intervals.icu"
+        type: boolean
+        default: false
+      weeks:
+        description: "Only sync this many weeks ahead (blank = all)"
+        required: false
+      reset_dates:
+        description: "Undo moves made in intervals.icu (put sessions back on their planned days)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["plan/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Australia/Brisbane
+      ICU_API_KEY: ${{ secrets.ICU_API_KEY }}
+      ICU_ATHLETE_ID: ${{ secrets.ICU_ATHLETE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m runplan check
+      - name: Sync
+        run: |
+          ARGS=""
+          # Plan changes pushed to main are applied automatically (tests + rule checks gate them).
+          if [ "${{ inputs.apply }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then ARGS="$ARGS --apply"; fi
+          if [ -n "${{ inputs.weeks }}" ]; then ARGS="$ARGS --weeks ${{ inputs.weeks }}"; fi
+          if [ "${{ inputs.reset_dates }}" = "true" ]; then ARGS="$ARGS --reset-dates"; fi
+          python -m runplan sync $ARGS
+      - name: Save sync registry
+        if: ${{ inputs.apply || github.event_name == 'push' }}
+        run: |
+          git config user.name "runplan-bot"
+          git config user.email "runplan-bot@users.noreply.github.com"
+          git add data/synced.json
+          git diff --cached --quiet || git commit -m "Update sync registry"
+          git push

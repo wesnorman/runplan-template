@@ -1,0 +1,23 @@
+name: inspect
+# Diagnostics: show how intervals.icu parsed one synced workout. Used by Claude when debugging.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Workout id, e.g. b1-w04-tue"
+        required: true
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Australia/Brisbane
+      ICU_API_KEY: ${{ secrets.ICU_API_KEY }}
+      ICU_ATHLETE_ID: ${{ secrets.ICU_ATHLETE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: |
+          if [ "${{ inputs.id }}" = "actkeys" ]; then python -m runplan actkeys --pattern temp; python -m runplan actkeys --pattern weather; python -m runplan actkeys --pattern feel;
+          else python -m runplan inspect --id "${{ inputs.id }}"; fi

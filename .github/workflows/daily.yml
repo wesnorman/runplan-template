@@ -1,0 +1,37 @@
+name: daily
+# Every morning (~4:30 am Brisbane): pull recent runs, check the plan (with any moves you made) against them.
+on:
+  schedule:
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Australia/Brisbane
+      ICU_API_KEY: ${{ secrets.ICU_API_KEY }}
+      ICU_ATHLETE_ID: ${{ secrets.ICU_ATHLETE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python -m runplan pull --days 120
+      - name: Lap-by-lap run reviews (data/reviews/)
+        run: python -m runplan review --days 10
+      - name: Pace suggestions (process ACCEPT/REJECT, look for 3-session trends)
+        run: python -m runplan adapt --apply
+      - name: Keep calendar in sync; show rule flags (incl. your moves) as calendar notes
+        run: python -m runplan sync --apply
+      - name: Save activities
+        if: always()
+        run: |
+          git config user.name "runplan-bot"
+          git config user.email "runplan-bot@users.noreply.github.com"
+          git add data/ plan/athlete.yaml
+          git diff --cached --quiet || git commit -m "Daily update: activities, pace suggestions"
+          git push

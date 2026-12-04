@@ -1,0 +1,45 @@
+# EXAMPLE plan - 4 weeks, 5 runs/week. Replace with your own (ask Claude to write it - see README).
+# Mon + Fri rest. Days are defaults: move sessions in intervals.icu and the sync keeps your move.
+block: 1
+
+weeks:
+  - week: 1
+    start: 2027-01-04
+    nordics: "2 x 3, lowering only"
+    days:
+      tue: {kind: intervals, name: "4x1.5km threshold", wu: 2, reps: 4, rep_km: 1.5, pace: T, rest_s: 90, cd: 2}
+      wed: {kind: easy, name: "Easy", km: 8, strength: A}
+      thu: {kind: hills, name: "8x30s hills", wu: 3, reps: 8, rep_s: 30, rest_s: 60, cd: 3}
+      sat: {kind: long, name: "Long easy", km: 13}
+      sun: {kind: easy, name: "Easy", km: 6, strength: B}
+
+  - week: 2
+    start: 2027-01-11
+    nordics: "2 x 4"
+    days:
+      tue: {kind: intervals, name: "6x800m", wu: 2, reps: 6, rep_km: 0.8, pace: I, rest_s: 120, cd: 2}
+      wed: {kind: easy, name: "Easy", km: 8, strength: A}
+      thu: {kind: intervals, name: "2x3km threshold", wu: 2, reps: 2, rep_km: 3, pace: T, rest_s: 120, cd: 2}
+      sat: {kind: long, name: "Long easy", km: 14}
+      sun: {kind: easy, name: "Easy + strides", km: 6, strides: 6, strength: B}
+
+  - week: 3
+    start: 2027-01-18
+    nordics: "3 x 4"
+    days:
+      tue: {kind: progressive, name: "Pyramid 400-800-1200-800-400", wu: 2, rep_km: [0.4, 0.8, 1.2, 0.8, 0.4], pace: [R, I, I, I, R], rest_s: 120, cd: 2}
+      wed: {kind: easy, name: "Easy", km: 9, strength: A}
+      thu: {kind: combo, name: "Threshold + hills combo", wu: 2, blocks: 3, t_km: 1.5, t_pace: "T+4", hill_reps: 4, rep_s: 45, rest_s: 75, cd: 2}
+      sat: {kind: long, name: "Long, steady finish", km: 15, finish: {km: 3, pace: S}}
+      sun: {kind: easy, name: "Easy", km: 7, strength: B}
+
+  - week: 4
+    start: 2027-01-25
+    note: "Down week - absorb the training."
+    nordics: "2 x 3 (down week)"
+    days:
+      tue: {kind: intervals, name: "4x1km threshold", wu: 2, reps: 4, rep_km: 1, pace: T, rest_s: 90, cd: 2}
+      wed: {kind: easy, name: "Easy", km: 7, strength: A}
+      thu: {kind: easy, name: "Easy + strides", km: 7, strides: 6}
+      sat: {kind: long, name: "Long easy", km: 12}
+      sun: {kind: easy, name: "Easy", km: 5, strength: B}
